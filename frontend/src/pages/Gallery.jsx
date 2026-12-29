@@ -229,6 +229,12 @@ export default function Gallery({ mediaType = "image" }) {
             >
               Films
             </Link>
+            <a
+              href={isFilmPage ? "/#contact" : "#contact"}
+              className="hidden transition hover:text-[var(--accent)] sm:block"
+            >
+              Contact
+            </a>
             <Link
               to="/admin/login"
               className="border border-[var(--border)] px-4 py-2.5 transition hover:border-[var(--accent)] hover:text-[var(--accent)]"
@@ -275,12 +281,16 @@ export default function Gallery({ mediaType = "image" }) {
 
         {!isFilmPage && (
           <figure className="relative">
-            <div className="relative h-[min(72vh,650px)] w-full overflow-hidden bg-[var(--surface)]">
+            <div className="relative aspect-[4/5] max-h-[min(72vh,650px)] w-full overflow-hidden border border-[var(--border)] bg-[var(--surface)]">
               <img
                 src="/patient-baliana.png"
                 alt="Patient Baliana with his camera at a community gathering"
                 fetchPriority="high"
-                className="absolute inset-0 h-full w-full object-cover object-center"
+                className="absolute inset-0 h-full w-full object-cover object-[center_35%]"
+              />
+              <span
+                aria-hidden="true"
+                className="pointer-events-none absolute inset-3 border border-white/15"
               />
             </div>
             <figcaption className="mt-3 flex items-baseline justify-between gap-4 border-b border-[var(--border)] pb-3">
@@ -597,6 +607,28 @@ export default function Gallery({ mediaType = "image" }) {
           </div>
         </div>
       )}
+
+      <section id="contact" className="scroll-mt-20 border-t border-[var(--border)]">
+        <div className="mx-auto flex max-w-7xl flex-col gap-6 px-5 py-16 md:flex-row md:items-end md:justify-between md:px-10 md:py-20">
+          <div>
+            <p className="text-[10px] tracking-[0.2em] uppercase text-[var(--accent)]">
+              Contact
+            </p>
+            <h2 className="font-serif-editorial mt-3 text-5xl font-normal md:text-6xl">
+              Have a story to tell?
+            </h2>
+            <p className="mt-4 max-w-xl text-sm leading-7 text-[var(--muted)]">
+              For commissions, collaborations, or documentary projects, get in touch.
+            </p>
+          </div>
+          <a
+            href="mailto:Patientbaliana2@gmail.com?subject=Project%20inquiry"
+            className="w-fit border-b border-[var(--accent)] pb-2 text-sm text-[var(--text)] transition hover:text-[var(--accent)]"
+          >
+            Patientbaliana2@gmail.com <span aria-hidden="true">↗</span>
+          </a>
+        </div>
+      </section>
 
       <footer className="border-t border-[var(--border)]">
         <div className="mx-auto flex max-w-7xl flex-col gap-3 px-5 py-6 text-[9px] tracking-[0.12em] uppercase text-[var(--muted)] sm:flex-row sm:items-center sm:justify-between md:px-10">

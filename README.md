@@ -26,3 +26,7 @@ Set `VITE_API_URL` in Vercel to the public URL of the separately deployed
 backend (without a trailing slash). Configure the backend's MongoDB, admin,
 JWT, and Cloudinary environment variables on its hosting platform. Vercel hosts
 the frontend only; the API and database must be available separately.
+
+Set `ADMIN_ADDITIONAL_EMAILS=Patientbaliana2@gmail.com` in the backend
+environment to provision the additional admin account. It initially uses the
+configured `ADMIN_PASSWORD`; the new admin can change it after signing in.
