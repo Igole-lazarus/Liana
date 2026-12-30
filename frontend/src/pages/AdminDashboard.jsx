@@ -115,15 +115,24 @@ export default function AdminDashboard() {
     const form = event.currentTarget;
 
     try {
-      const file = form.querySelector('input[name="media"]').files[0];
-      if (!file) {
-        throw new Error("Choose an image or video to upload.");
+      const files = Array.from(form.querySelector('input[name="media"]').files);
+      if (files.length === 0) {
+        throw new Error("Choose at least one image or video to upload.");
       }
-      if (file.size > 100 * 1024 * 1024) {
-        throw new Error("Media files must be 100 MB or smaller.");
+      if (files.length > 20) {
+        throw new Error("You can upload up to 20 photos at once.");
       }
-      if (!file.type.startsWith("image/") && !file.type.startsWith("video/")) {
-        throw new Error("Choose a valid image or video file.");
+      if (files.some((file) => file.size > 100 * 1024 * 1024)) {
+        throw new Error("Each media file must be 100 MB or smaller.");
+      }
+      if (files.some((file) => !file.type.startsWith("image/") && !file.type.startsWith("video/"))) {
+        throw new Error("Choose valid image or video files.");
+      }
+      if (files.length > 1 && files.some((file) => !file.type.startsWith("image/"))) {
+        throw new Error("Upload either one video or multiple photos, not both.");
+      }
+      if (files.length > 1 && !form.querySelector('input[name="album"]').value.trim()) {
+        throw new Error("Enter an album name for multiple photos.");
       }
 
       const result = await new Promise((resolve, reject) => {
@@ -162,15 +171,24 @@ export default function AdminDashboard() {
         throw new Error(result.data.message || "Project upload failed");
       }
 
-      const data = result.data;
+      const uploadedProjects = Array.isArray(result.data) ? result.data : [result.data];
+      if (uploadedProjects.length === 0 || uploadedProjects.some((project) => !project?._id)) {
+        throw new Error("The server returned an invalid upload response.");
+      }
+
       form.reset();
       setUploadKind("");
       setProjects((current) => [
-        data,
-        ...current.filter((project) => project._id !== data._id),
+        ...uploadedProjects,
+        ...current.filter(
+          (project) => !uploadedProjects.some((uploaded) => uploaded._id === project._id)
+        ),
       ]);
       setIsUploadOpen(false);
-      setPublishedProject(data);
+      setPublishedProject({
+        ...uploadedProjects[0],
+        uploadedCount: uploadedProjects.length,
+      });
     } catch (err) {
       setFormError(
         err instanceof TypeError
@@ -552,6 +570,7 @@ export default function AdminDashboard() {
                       type="text"
                       list="photo-albums"
                       maxLength={80}
+                      required={uploadKind === "photos"}
                       placeholder="Choose an album or type a new name"
                       className="mt-2 w-full border border-[var(--border)] bg-[var(--bg)] px-3.5 py-3 text-sm normal-case text-[var(--text)] outline-none transition placeholder:text-white/25 focus:border-[var(--accent)]"
                     />
@@ -561,7 +580,9 @@ export default function AdminDashboard() {
                       ))}
                     </datalist>
                     <span className="mt-2 block text-[10px] normal-case tracking-normal text-[var(--muted)]">
-                      Type a new name to create an album, or choose one to add this photo to it.
+                      {uploadKind === "photos"
+                        ? "Required for multiple photos — every selected photo will be added to this album."
+                        : "Type a new name to create an album, or choose one to add this photo to it."}
                     </span>
                   </label>
                 )}
@@ -581,11 +602,17 @@ export default function AdminDashboard() {
                     name="media"
                     type="file"
                     accept="image/*,video/*"
+                    multiple
                     required
                     onChange={(event) => {
-                      const file = event.target.files[0];
+                      const files = Array.from(event.target.files);
+                      setFormError("");
                       setUploadKind(
-                        file ? (file.type.startsWith("video/") ? "video" : "photo") : ""
+                        files.length > 1
+                          ? "photos"
+                          : files[0]
+                            ? (files[0].type.startsWith("video/") ? "video" : "photo")
+                            : ""
                       );
                     }}
                     className="mt-2 block w-full cursor-pointer border border-dashed border-[var(--border)] bg-[var(--bg)] px-3 py-3 text-xs normal-case text-[var(--muted)] transition file:mr-4 file:border-0 file:bg-[var(--accent)] file:px-3 file:py-2 file:text-[10px] file:font-medium file:tracking-[0.1em] file:uppercase file:text-[var(--bg)] hover:border-[var(--accent)]/60"
@@ -593,9 +620,11 @@ export default function AdminDashboard() {
                   <span className="mt-2 block text-[10px] normal-case tracking-normal text-[var(--muted)]">
                     {uploadKind === "video"
                       ? "Video detected — this will be published under Films."
-                      : uploadKind === "photo"
+                      : uploadKind === "photos"
+                        ? "Multiple photos selected — they will all be added to one album (up to 20 photos)."
+                        : uploadKind === "photo"
                         ? "Photo detected — this will be published under Photography."
-                        : "Videos are automatically published under Films."}
+                        : "Select one video or up to 20 photos. Videos are published under Films."}
                   </span>
                 </label>
               </div>
@@ -678,8 +707,9 @@ export default function AdminDashboard() {
                 Your work is live.
               </h2>
               <p className="mt-3 text-sm text-[var(--muted)]">
-                “{publishedProject.title}” is now in your{" "}
-                {publishedProject.mediaType === "video" ? "Films" : "Photography"} portfolio.
+                {publishedProject.uploadedCount > 1
+                  ? `${publishedProject.uploadedCount} photos are now in the “${publishedProject.album}” album.`
+                  : `“${publishedProject.title}” is now in your ${publishedProject.mediaType === "video" ? "Films" : "Photography"} portfolio.`}
               </p>
               <div className="mt-7 flex flex-col justify-center gap-3 sm:flex-row">
                 <button

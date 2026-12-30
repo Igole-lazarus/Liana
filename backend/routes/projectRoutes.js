@@ -20,7 +20,7 @@ router.post(
   "/",
   authAdmin,
   (req, res, next) => {
-    upload.single("media")(req, res, (err) => {
+    upload.array("media", 20)(req, res, (err) => {
       if (!err) {
         return next();
       }
@@ -48,23 +48,38 @@ router.post(
   },
   async (req, res) => {
     try {
-      if (!req.file) {
-        return res.status(400).json({ message: "Media file is required (field: media)" });
+      const files = req.files || [];
+      if (files.length === 0) {
+        return res.status(400).json({ message: "At least one image or video is required (field: media)" });
       }
 
-      const isVideo = req.file.mimetype.startsWith("video/");
       const album = typeof req.body.album === "string" ? req.body.album.trim() : "";
-      const project = await Project.create({
-        title: req.body.title || "Untitled",
-        description: req.body.description || "",
-        category: req.body.category || "General",
-        album: isVideo ? "" : album,
-        mediaUrl: req.file.path,
-        mediaType: isVideo ? "video" : "image",
-        publicId: req.file.filename,
+      if (files.length > 1 && files.some((file) => !file.mimetype.startsWith("image/"))) {
+        return res.status(400).json({ message: "Upload either one video or multiple photos, not both." });
+      }
+      if (files.length > 1 && !album) {
+        return res.status(400).json({ message: "An album name is required when uploading multiple photos." });
+      }
+
+      const projects = files.map((file) => {
+        const isVideo = file.mimetype.startsWith("video/");
+        return {
+          title: req.body.title || "Untitled",
+          description: req.body.description || "",
+          category: req.body.category || "General",
+          album: isVideo ? "" : album,
+          mediaUrl: file.path,
+          mediaType: isVideo ? "video" : "image",
+          publicId: file.filename,
+        };
       });
 
-      return res.status(201).json(project);
+      const createdProjects =
+        projects.length === 1
+          ? [await Project.create(projects[0])]
+          : await Project.insertMany(projects);
+
+      return res.status(201).json(createdProjects.length === 1 ? createdProjects[0] : createdProjects);
     } catch (err) {
       console.error("Project upload failed:", err.message);
       return res.status(500).json({ message: "Upload failed", error: err.message });
