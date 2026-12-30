@@ -15,9 +15,7 @@ const storage = new CloudinaryStorage({
     return {
       folder: "baliana-portfolio",
       resource_type: isVideo ? "video" : "image",
-      allowed_formats: isVideo
-        ? ["mp4", "mov", "webm", "mkv"]
-        : ["jpg", "jpeg", "png", "webp"],
+      ...(isVideo ? { allowed_formats: ["mp4", "mov", "webm", "mkv"] } : {}),
     };
   },
 });

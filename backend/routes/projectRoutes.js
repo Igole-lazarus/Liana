@@ -42,7 +42,7 @@ router.post(
       console.error("Media upload provider error:", providerMessage);
       const message = /cloud_name mismatch/i.test(providerMessage)
         ? "Cloudinary configuration mismatch. Check that CLOUDINARY_CLOUD_NAME matches the API key and secret from the same Cloudinary account."
-        : "Media upload failed. Check the Cloudinary configuration and backend logs.";
+        : "Cloudinary could not process one of the selected files. Check the file format and size, then try again.";
       return res.status(502).json({ message });
     });
   },
