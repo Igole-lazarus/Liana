@@ -399,7 +399,7 @@ export default function Gallery({ mediaType = "image" }) {
                               Album
                             </span>
                             <span className="absolute inset-x-4 bottom-4">
-                              <span className="font-serif-editorial block truncate text-xl text-white sm:text-2xl">
+                              <span className="font-serif-editorial block break-words text-xl text-white sm:text-2xl">
                                 {album.name}
                               </span>
                               <span className="mt-1 block text-[9px] tracking-[0.12em] uppercase text-white/70">
@@ -466,7 +466,7 @@ export default function Gallery({ mediaType = "image" }) {
                           </span>
                         </span>
                         <span className="flex items-baseline justify-between gap-4 border-b border-[var(--border)] px-3 py-3.5">
-                          <span className="font-serif-editorial truncate text-lg text-[var(--text)]">
+                          <span className="font-serif-editorial break-words text-lg text-[var(--text)]">
                             {item.title}
                           </span>
                           <span className="shrink-0 text-[9px] tracking-[0.13em] uppercase text-[var(--muted)]">
@@ -506,7 +506,7 @@ export default function Gallery({ mediaType = "image" }) {
                 <p className="text-[9px] tracking-[0.15em] uppercase text-[var(--accent)]">
                   Photo album
                 </p>
-                <h2 className="font-serif-editorial truncate text-2xl sm:text-3xl">
+                <h2 className="font-serif-editorial break-words text-2xl sm:text-3xl">
                   {activeAlbum.name}
                 </h2>
               </div>
@@ -532,11 +532,11 @@ export default function Gallery({ mediaType = "image" }) {
                 ← Previous
               </button>
               <div className="min-w-0 text-center">
-                <h3 className="font-serif-editorial truncate text-xl">
+                <h3 className="font-serif-editorial break-words text-xl">
                   {activeAlbum.photos[activeAlbumIndex].title}
                 </h3>
                 {activeAlbum.photos[activeAlbumIndex].description && (
-                  <p className="mt-1 max-w-lg truncate text-xs text-[var(--muted)]">
+                  <p className="mt-1 max-w-xl break-words whitespace-normal text-xs leading-relaxed text-[var(--muted)]">
                     {activeAlbum.photos[activeAlbumIndex].description}
                   </p>
                 )}
