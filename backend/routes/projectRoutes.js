@@ -57,10 +57,6 @@ router.post(
       if (files.length > 1 && files.some((file) => !file.mimetype.startsWith("image/"))) {
         return res.status(400).json({ message: "Upload either one video or multiple photos, not both." });
       }
-      if (files.length > 1 && !album) {
-        return res.status(400).json({ message: "An album name is required when uploading multiple photos." });
-      }
-
       const projects = files.map((file) => {
         const isVideo = file.mimetype.startsWith("video/");
         return {

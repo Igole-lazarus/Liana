@@ -131,10 +131,6 @@ export default function AdminDashboard() {
       if (files.length > 1 && files.some((file) => !file.type.startsWith("image/"))) {
         throw new Error("Upload either one video or multiple photos, not both.");
       }
-      if (files.length > 1 && !form.querySelector('input[name="album"]').value.trim()) {
-        throw new Error("Enter an album name for multiple photos.");
-      }
-
       const result = await new Promise((resolve, reject) => {
         const request = new XMLHttpRequest();
         request.open("POST", `${API_BASE}/api/projects`);
@@ -570,7 +566,6 @@ export default function AdminDashboard() {
                       type="text"
                       list="photo-albums"
                       maxLength={80}
-                      required={uploadKind === "photos"}
                       placeholder="Choose an album or type a new name"
                       className="mt-2 w-full border border-[var(--border)] bg-[var(--bg)] px-3.5 py-3 text-sm normal-case text-[var(--text)] outline-none transition placeholder:text-white/25 focus:border-[var(--accent)]"
                     />
@@ -580,14 +575,12 @@ export default function AdminDashboard() {
                       ))}
                     </datalist>
                     <span className="mt-2 block text-[10px] normal-case tracking-normal text-[var(--muted)]">
-                      {uploadKind === "photos"
-                        ? "Required for multiple photos — every selected photo will be added to this album."
-                        : "Type a new name to create an album, or choose one to add this photo to it."}
+                      Optional. Add an album name to group photos, or leave it blank for individual photos.
                     </span>
                   </label>
                 )}
                 <label className="text-[10px] tracking-[0.12em] uppercase text-[var(--muted)] sm:col-span-2">
-                  Description
+                  Caption / description <span className="normal-case tracking-normal">(optional)</span>
                   <textarea
                     name="description"
                     rows={3}
@@ -708,7 +701,9 @@ export default function AdminDashboard() {
               </h2>
               <p className="mt-3 text-sm text-[var(--muted)]">
                 {publishedProject.uploadedCount > 1
-                  ? `${publishedProject.uploadedCount} photos are now in the “${publishedProject.album}” album.`
+                  ? publishedProject.album
+                    ? `${publishedProject.uploadedCount} photos are now in the “${publishedProject.album}” album.`
+                    : `${publishedProject.uploadedCount} photos are now live in your Photography portfolio.`
                   : `“${publishedProject.title}” is now in your ${publishedProject.mediaType === "video" ? "Films" : "Photography"} portfolio.`}
               </p>
               <div className="mt-7 flex flex-col justify-center gap-3 sm:flex-row">
