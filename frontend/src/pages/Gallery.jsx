@@ -11,7 +11,7 @@ function AboutSection() {
           <p className="text-[10px] tracking-[0.2em] uppercase text-[var(--accent)]">
             The person behind the lens
           </p>
-          <h2 className="font-serif-editorial mt-3 text-5xl font-normal leading-[0.95] md:text-6xl">
+          <h2 className="font-serif-editorial mt-3 text-4xl font-normal leading-[0.95] sm:text-5xl md:text-6xl">
             About
             <br />
             Patient Baliana<span className="text-[var(--accent)]">.</span>
@@ -186,7 +186,7 @@ export default function Gallery({ mediaType = "image" }) {
   return (
     <div className="min-h-screen bg-[var(--bg)] text-[var(--text)]">
       <header className="sticky top-0 z-30 border-b border-[var(--border)] bg-[var(--bg)]/85 backdrop-blur-xl">
-        <div className="mx-auto flex max-w-7xl items-center justify-between px-5 py-4 md:px-10">
+        <div className="mx-auto flex max-w-7xl flex-col items-stretch gap-4 px-5 py-3 sm:flex-row sm:items-center sm:justify-between sm:py-4 md:px-10">
           <Link to="/" className="flex items-center gap-3">
             <span className="font-serif-editorial flex size-10 items-center justify-center border border-[var(--accent)]/50 text-xl text-[var(--accent)]">
               B
@@ -198,7 +198,7 @@ export default function Gallery({ mediaType = "image" }) {
               </span>
             </span>
           </Link>
-          <nav className="flex items-center gap-4 text-[10px] tracking-[0.14em] uppercase text-[var(--muted)] sm:gap-8">
+          <nav className="flex w-full items-center justify-between gap-3 text-[9px] tracking-[0.12em] uppercase text-[var(--muted)] sm:w-auto sm:justify-normal sm:gap-8 sm:text-[10px] sm:tracking-[0.14em]">
             <a
               href={isFilmPage ? "/#about" : "#about"}
               onClick={() => setActiveNav("about")}
@@ -293,9 +293,9 @@ export default function Gallery({ mediaType = "image" }) {
                 className="pointer-events-none absolute inset-3 border border-white/15"
               />
             </div>
-            <figcaption className="mt-3 flex items-baseline justify-between gap-4 border-b border-[var(--border)] pb-3">
-              <span className="font-serif-editorial truncate text-lg">Patient Baliana</span>
-              <span className="shrink-0 text-[9px] tracking-[0.14em] uppercase text-[var(--muted)]">
+            <figcaption className="mt-3 flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1 border-b border-[var(--border)] pb-3">
+              <span className="font-serif-editorial text-lg">Patient Baliana</span>
+              <span className="text-[9px] tracking-[0.14em] uppercase text-[var(--muted)]">
                 Photographer · Kenya
               </span>
             </figcaption>
@@ -343,7 +343,7 @@ export default function Gallery({ mediaType = "image" }) {
           </div>
 
           {loading ? (
-            <div className="grid grid-cols-2 gap-3 sm:gap-5 lg:grid-cols-3">
+            <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 sm:gap-5 lg:grid-cols-3">
               {[0, 1, 2, 3, 4, 5].map((item) => (
                 <div key={item} className="aspect-[4/3] animate-pulse bg-[var(--surface)]" />
               ))}
@@ -371,7 +371,7 @@ export default function Gallery({ mediaType = "image" }) {
                       {albumEntries.length} {albumEntries.length === 1 ? "album" : "albums"}
                     </span>
                   </div>
-                  <div className="grid grid-cols-2 gap-3 sm:gap-5 lg:grid-cols-3">
+                  <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 sm:gap-5 lg:grid-cols-3">
                     {albumEntries.map((album) => (
                       <article
                         key={album.name}
@@ -419,7 +419,7 @@ export default function Gallery({ mediaType = "image" }) {
               <div
                 className={
                   isFilmPage
-                    ? "grid grid-cols-2 gap-3 sm:gap-5 lg:grid-cols-3"
+                    ? "grid grid-cols-1 gap-3 sm:grid-cols-2 sm:gap-5 lg:grid-cols-3"
                     : "columns-1 gap-5 space-y-5 sm:columns-2 lg:columns-3"
                 }
               >
@@ -465,11 +465,11 @@ export default function Gallery({ mediaType = "image" }) {
                             </span>
                           </span>
                         </span>
-                        <span className="flex items-baseline justify-between gap-4 border-b border-[var(--border)] px-3 py-3.5">
-                          <span className="font-serif-editorial break-words text-lg text-[var(--text)]">
+                        <span className="flex flex-wrap items-baseline justify-between gap-x-3 gap-y-1 border-b border-[var(--border)] px-3 py-3.5">
+                          <span className="font-serif-editorial min-w-0 flex-1 break-words text-lg text-[var(--text)]">
                             {item.title}
                           </span>
-                          <span className="shrink-0 text-[9px] tracking-[0.13em] uppercase text-[var(--muted)]">
+                          <span className="text-[9px] tracking-[0.13em] uppercase text-[var(--muted)]">
                             {item.category}
                           </span>
                         </span>
@@ -499,7 +499,7 @@ export default function Gallery({ mediaType = "image" }) {
             aria-modal="true"
             aria-label={`${activeAlbum.name} photo album`}
             onClick={(event) => event.stopPropagation()}
-            className="mt-8 flex max-h-[90vh] w-full max-w-6xl flex-col items-center"
+            className="mt-8 flex max-h-[90vh] w-full max-w-6xl flex-col items-center overflow-y-auto"
           >
             <div className="mb-4 flex w-full items-center justify-between gap-4">
               <div className="min-w-0">
@@ -519,15 +519,15 @@ export default function Gallery({ mediaType = "image" }) {
             <img
               src={activeAlbum.photos[activeAlbumIndex].mediaUrl}
               alt={activeAlbum.photos[activeAlbumIndex].title}
-              className="max-h-[70vh] w-full object-contain"
+              className="max-h-[55vh] w-full object-contain sm:max-h-[70vh]"
             />
 
-            <div className="mt-4 flex w-full items-center justify-between gap-4">
+            <div className="mt-4 flex w-full flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
               <button
                 type="button"
                 onClick={() => setActiveAlbumIndex((index) => Math.max(0, index - 1))}
                 disabled={activeAlbumIndex === 0}
-                className="border border-[var(--border)] px-4 py-2.5 text-[9px] tracking-[0.12em] uppercase text-[var(--muted)] transition hover:border-[var(--accent)] hover:text-[var(--accent)] disabled:cursor-not-allowed disabled:opacity-30"
+                className="w-fit border border-[var(--border)] px-4 py-2.5 text-[9px] tracking-[0.12em] uppercase text-[var(--muted)] transition hover:border-[var(--accent)] hover:text-[var(--accent)] disabled:cursor-not-allowed disabled:opacity-30"
               >
                 ← Previous
               </button>
@@ -549,7 +549,7 @@ export default function Gallery({ mediaType = "image" }) {
                   )
                 }
                 disabled={activeAlbumIndex === activeAlbum.photos.length - 1}
-                className="border border-[var(--border)] px-4 py-2.5 text-[9px] tracking-[0.12em] uppercase text-[var(--muted)] transition hover:border-[var(--accent)] hover:text-[var(--accent)] disabled:cursor-not-allowed disabled:opacity-30"
+                className="w-fit self-end border border-[var(--border)] px-4 py-2.5 text-[9px] tracking-[0.12em] uppercase text-[var(--muted)] transition hover:border-[var(--accent)] hover:text-[var(--accent)] disabled:cursor-not-allowed disabled:opacity-30 sm:self-auto"
               >
                 Next →
               </button>
@@ -576,20 +576,20 @@ export default function Gallery({ mediaType = "image" }) {
             aria-modal="true"
             aria-label={active.title}
             onClick={(event) => event.stopPropagation()}
-            className="mt-8 flex max-h-[90vh] w-full max-w-[96vw] flex-col items-center"
+            className="mt-8 flex max-h-[90vh] w-full max-w-[96vw] flex-col items-center overflow-y-auto"
           >
             {active.mediaType === "video" ? (
               <video
                 src={active.mediaUrl}
                 controls
                 autoPlay
-                className="max-h-[82vh] w-full object-contain"
+                className="max-h-[65vh] w-full object-contain sm:max-h-[82vh]"
               />
             ) : (
               <img
                 src={active.mediaUrl}
                 alt={active.title}
-                className="max-h-[82vh] w-full object-contain"
+                className="max-h-[65vh] w-full object-contain sm:max-h-[82vh]"
               />
             )}
 
@@ -597,9 +597,9 @@ export default function Gallery({ mediaType = "image" }) {
               <p className="text-[9px] tracking-[0.17em] uppercase text-[var(--accent)]">
                 {active.category}
               </p>
-              <h2 className="font-serif-editorial mt-1 text-3xl">{active.title}</h2>
+              <h2 className="font-serif-editorial mt-1 break-words text-3xl">{active.title}</h2>
               {active.description && (
-                <p className="mt-2 max-w-xl text-xs leading-relaxed text-[var(--muted)]">
+                <p className="mt-2 max-w-xl break-words text-xs leading-relaxed text-[var(--muted)]">
                   {active.description}
                 </p>
               )}
@@ -614,7 +614,7 @@ export default function Gallery({ mediaType = "image" }) {
             <p className="text-[10px] tracking-[0.2em] uppercase text-[var(--accent)]">
               Contact
             </p>
-            <h2 className="font-serif-editorial mt-3 text-5xl font-normal md:text-6xl">
+            <h2 className="font-serif-editorial mt-3 text-3xl font-normal sm:text-5xl md:text-6xl">
               Have a story to tell?
             </h2>
             <p className="mt-4 max-w-xl text-sm leading-7 text-[var(--muted)]">

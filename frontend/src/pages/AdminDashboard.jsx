@@ -279,7 +279,7 @@ export default function AdminDashboard() {
   return (
     <main className="min-h-screen bg-[var(--bg)] text-[var(--text)]">
       <header className="sticky top-0 z-30 border-b border-[var(--border)] bg-[var(--bg)]/90 backdrop-blur-xl">
-        <div className="mx-auto flex max-w-7xl items-center justify-between px-5 py-4 md:px-10">
+        <div className="mx-auto flex max-w-7xl flex-col items-stretch gap-4 px-5 py-3 sm:flex-row sm:items-center sm:justify-between sm:py-4 md:px-10">
           <Link to="/" className="flex items-center gap-3">
             <span className="font-serif-editorial flex size-10 items-center justify-center border border-[var(--accent)]/50 text-xl text-[var(--accent)]">
               B
@@ -291,7 +291,7 @@ export default function AdminDashboard() {
               </span>
             </span>
           </Link>
-          <nav className="flex items-center gap-3 sm:gap-7">
+          <nav className="flex w-full items-center justify-between gap-3 sm:w-auto sm:justify-normal sm:gap-7">
             <button
               type="button"
               onClick={() => setIsUploadOpen(true)}
@@ -340,7 +340,7 @@ export default function AdminDashboard() {
               <span className="size-1.5 rounded-full bg-[var(--accent)]" />
               Studio Admin
             </p>
-            <h1 className="font-serif-editorial mt-4 text-5xl font-normal leading-none md:text-7xl">
+            <h1 className="font-serif-editorial mt-4 text-4xl font-normal leading-none sm:text-5xl md:text-7xl">
               Good morning<span className="text-[var(--accent)]">.</span>
             </h1>
             <p className="mt-4 text-sm text-[var(--muted)]">
@@ -398,7 +398,7 @@ export default function AdminDashboard() {
               aria-modal="true"
               aria-labelledby="settings-title"
               onClick={(event) => event.stopPropagation()}
-              className="w-full max-w-lg border border-[var(--border)] bg-[var(--bg)] p-6 shadow-2xl sm:p-8"
+              className="max-h-[90vh] w-full max-w-lg overflow-y-auto border border-[var(--border)] bg-[var(--bg)] p-6 shadow-2xl sm:p-8"
             >
               <div className="mb-6 flex items-start justify-between gap-4 border-b border-[var(--border)] pb-5">
                 <div>
@@ -688,7 +688,7 @@ export default function AdminDashboard() {
               aria-modal="true"
               aria-labelledby="publish-success-title"
               onClick={(event) => event.stopPropagation()}
-              className="w-full max-w-md border border-[var(--accent)]/30 bg-[var(--surface)] p-7 text-center shadow-2xl sm:p-9"
+              className="max-h-[90vh] w-full max-w-md overflow-y-auto border border-[var(--accent)]/30 bg-[var(--surface)] p-7 text-center shadow-2xl sm:p-9"
             >
               <span className="mx-auto flex size-12 items-center justify-center rounded-full border border-[var(--accent)]/50 text-xl text-[var(--accent)]">
                 ✓
@@ -738,7 +738,7 @@ export default function AdminDashboard() {
           </div>
 
           {loadingProjects ? (
-            <div className="grid grid-cols-2 gap-3 sm:gap-4 lg:grid-cols-3 xl:grid-cols-4">
+            <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 sm:gap-4 lg:grid-cols-3 xl:grid-cols-4">
               {[0, 1, 2].map((item) => (
                 <div key={item} className="aspect-[4/3] animate-pulse bg-[var(--surface)]" />
               ))}
@@ -760,7 +760,7 @@ export default function AdminDashboard() {
               <p className="mt-2 text-sm text-[var(--muted)]">Your published work will appear here.</p>
             </div>
           ) : (
-            <div className="grid grid-cols-2 gap-3 sm:gap-4 lg:grid-cols-3 xl:grid-cols-4">
+            <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 sm:gap-4 lg:grid-cols-3 xl:grid-cols-4">
               {projects.map((project) => (
                 <article
                   key={project._id}
@@ -805,7 +805,7 @@ export default function AdminDashboard() {
                   </div>
                   <div className="flex items-center justify-between gap-3 p-4">
                     <div className="min-w-0">
-                      <h3 className="font-serif-editorial truncate text-base sm:text-xl">{project.title}</h3>
+                      <h3 className="font-serif-editorial break-words text-base sm:text-xl">{project.title}</h3>
                       <p className="mt-1 text-[9px] tracking-[0.13em] uppercase text-[var(--muted)]">
                         {project.category}
                       </p>
